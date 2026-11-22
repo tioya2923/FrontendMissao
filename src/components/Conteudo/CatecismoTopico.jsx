@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import api from "../../api";
 import { idiomaInexistente, codigoDoSlug } from "../../idiomas";
 
@@ -7,6 +7,7 @@ import { idiomaInexistente, codigoDoSlug } from "../../idiomas";
 export default function CatecismoTopico() {
   const { idioma, topicoId } = useParams();
   const codigo = codigoDoSlug(idioma);
+  const navigate = useNavigate();
   const [subtopicos, setSubtopicos] = useState([]);
   const [entradas, setEntradas] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -26,8 +27,15 @@ export default function CatecismoTopico() {
     ])
       .then(([sub, ent]) => {
         if (ignore) return;
-        setSubtopicos(Array.isArray(sub.data) ? sub.data : []);
-        setEntradas(Array.isArray(ent.data) ? ent.data : []);
+        const subs = Array.isArray(sub.data) ? sub.data : [];
+        const ents = Array.isArray(ent.data) ? ent.data : [];
+        // Sem subtópicos e com um só texto: abre-o directamente, sem uma lista de um único título.
+        if (subs.length === 0 && ents.length === 1) {
+          navigate(`/catecismo/${idioma}/titulo/${ents[0].id}`, { replace: true });
+          return;
+        }
+        setSubtopicos(subs);
+        setEntradas(ents);
         setLoading(false);
       })
       .catch(err => {
@@ -36,7 +44,7 @@ export default function CatecismoTopico() {
         setLoading(false);
       });
     return () => { ignore = true; };
-  }, [codigo, topicoId]);
+  }, [codigo, topicoId, idioma, navigate]);
 
   return (
     <div className="catecismo-topicos-container">

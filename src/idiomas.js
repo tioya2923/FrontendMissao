@@ -7,6 +7,7 @@ export const SLUG_POR_CODIGO = {
   kmb: "kimbundu",
   lat: "latim",
   otc: "otchikwama",
+  ngl: "ngangela",
 };
 
 const CODIGO_POR_SLUG = {
@@ -24,6 +25,7 @@ export const IDIOMAS_BASE = [
   { codigo: "kmb", nome: "Kimbundu" },
   { codigo: "lat", nome: "Latim" },
   { codigo: "otc", nome: "Oshikwanhama" },
+  { codigo: "ngl", nome: "Ngangela" },
 ];
 
 // Ordem litúrgica habitual dos tópicos de cânticos (os nomes são os mesmos em todos os idiomas).
