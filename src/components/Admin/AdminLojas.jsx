@@ -44,9 +44,9 @@ export default function AdminLojas() {
   };
 
   const remover = async (loja) => {
-    if (!window.confirm(`Eliminar a loja "${loja.nome}"? Só é possível se não tiver produtos.`)) return;
+    if (!window.confirm(`Eliminar definitivamente a loja "${loja.nome}" e todos os seus produtos? Não é possível desfazer. Uma loja com encomendas no histórico não é eliminada.`)) return;
     try {
-      await api.delete(`/api/lojas/${loja.id}`);
+      await api.delete(`/api/lojas/${loja.id}?comProdutos=true`);
       await carregar();
     } catch (e) {
       alert(typeof e.response?.data === 'string' ? e.response.data : 'Não foi possível eliminar.');
