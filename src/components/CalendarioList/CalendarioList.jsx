@@ -38,16 +38,16 @@ function formatarTextoLeitura(texto) {
         const conteudo = texto.slice(inicio, fim).trim();
         if (conteudo) segmentos.push({ texto: conteudo, tipo });
     };
-    // "ALELUIA" só conta em maiúsculas: um verso de salmo pode começar por "Aleluia".
+    // "ALELUIA", "EPÍSTOLA", "SEQUÊNCIA" e "CÂNTICO" só contam em maiúsculas: um verso de salmo pode começar por "Aleluia".
     const eInicioSecao = linha => /^(LEITURA(?:\s|$)|EVANGELHO(?:\s|$)|SALMO RESPONSORIAL\b|ACLAMAÇÃO(?:\s|$)|ACLAMACAO(?:\s|$))/i.test(linha.trim())
-        || /^ALELUIA(?:\s|$)/.test(linha.trim());
+        || /^(?:ALELUIA|EP[ÍI]STOLA|SEQU[ÊE]NCIA|C[ÂA]NTICO RESPONSORIAL)(?:\s|$)/.test(linha.trim());
     let cursor = 0;
     let linhaAnterior = '';
 
     for (let i = 0; i < linhas.length; i += 1) {
         const linha = linhas[i];
         const tituloLeitura = /^(LEITURA\s+(?:I{1,3}|IV|V|VI|VII|[1-7]))(?:\s+(.+))?$/i.exec(linha.trim())
-            || /^(ALELUIA)(?:\s+(.+))?$/.exec(linha.trim());
+            || /^(ALELUIA|ACLAMAÇÃO ANTES DO EVANGELHO|EP[ÍI]STOLA|SEQU[ÊE]NCIA|C[ÂA]NTICO RESPONSORIAL)(?:\s+(.+))?$/.exec(linha.trim());
         if (tituloLeitura) {
             adicionar(cursor, iniciosLinha[i], 'texto');
             segmentos.push({
@@ -125,7 +125,7 @@ function formatarTextoLeitura(texto) {
         }
 
         const inicioCitacao = /^[«“"]/.test(linha.trim())
-            && /^(LEITURA(?:\s|$)|SALMO(?:\s|$)|EVANGELHO(?:\s|$)|ACLAMAÇÃO(?:\s|$)|ACLAMACAO(?:\s|$))/i.test(linhaAnterior);
+            && /^(LEITURA(?:\s|$)|SALMO(?:\s|$)|EVANGELHO(?:\s|$)|EP[ÍI]STOLA(?:\s|$)|ACLAMAÇÃO(?:\s|$)|ACLAMACAO(?:\s|$))/i.test(linhaAnterior);
 
         if (inicioCitacao) {
             let fimCitacao = i;
