@@ -61,7 +61,7 @@ function formatarTextoLeitura(texto) {
             continue;
         }
 
-        if (/^(?:Leitura\s+(?:do|da|de)\b|Evangelho de Nosso Senhor\b)/i.test(linha.trim())) {
+        if (/^(?:Leitura\s+(?:do|da|de|dos|das)\b|Evangelho de Nosso Senhor\b)/i.test(linha.trim())) {
             adicionar(cursor, iniciosLinha[i], 'texto');
             adicionar(iniciosLinha[i], iniciosLinha[i] + linha.length, 'leitura-fonte');
             cursor = iniciosLinha[i] + linha.length;
