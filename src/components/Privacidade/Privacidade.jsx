@@ -6,7 +6,7 @@ export default function Privacidade() {
       <div className="texto-corrido">
 
         <h1 style={{ fontSize: '1.6rem', marginBottom: 4 }}>Política de Privacidade</h1>
-        <p style={{ color: 'var(--text-2)', marginTop: 0, marginBottom: 24 }}>Última atualização: 10 de novembro de 2026</p>
+        <p style={{ color: 'var(--text-2)', marginTop: 0, marginBottom: 24 }}>Última atualização: 8 de dezembro de 2026</p>
 
         <p>
           Esta política explica que dados a aplicação e o site <strong>Ndatava</strong> ("nós", "a aplicação")
@@ -15,9 +15,10 @@ export default function Privacidade() {
         </p>
 
         <h2 style={{ fontSize: '1.2rem', marginTop: 28 }}>1. Que dados recolhemos</h2>
-        <p><strong>Conta e perfil:</strong> nome, email e palavra-passe (guardada de forma cifrada, nunca em texto simples),
-          e, se preencher, fotografia de perfil, datas de sacramentos (nascimento, batismo, primeira comunhão, crisma,
-          casamento, ordem), diocese e paróquia.</p>
+        <p><strong>Conta:</strong> nome, email e palavra-passe (guardada de forma cifrada, nunca em texto simples).</p>
+        <p><strong>Perfil «Eu» na aplicação (opcional):</strong> a fotografia, as datas de sacramentos (nascimento,
+          batismo, primeira comunhão, crisma, casamento, ordem), a diocese e a paróquia que preencher aí ficam
+          guardadas só no seu telemóvel e não são enviadas para os nossos servidores.</p>
         <p><strong>Recuperação da palavra-passe:</strong> se pedir para recuperar a palavra-passe, enviamos para o seu
           email um código de 6 dígitos, válido durante 15 minutos e de uma só utilização. Guardamos apenas uma versão
           cifrada do código, que é apagada depois de usada ou de expirar.</p>
@@ -31,6 +32,9 @@ export default function Privacidade() {
           próprio sistema (Google ou Apple), que pode processar o áudio nos servidores deles, segundo as respetivas
           políticas. Só é usada quando você o pede, e pode retirar a permissão do microfone a qualquer momento nas
           definições do telemóvel.</p>
+        <p><strong>Lembretes (opcional):</strong> os lembretes de orações, Missa e actividades são notificações
+          agendadas no próprio telemóvel. Nada é enviado para os nossos servidores, e pode retirar a permissão de
+          notificações a qualquer momento nas definições do telemóvel.</p>
         <p><strong>Partilha de cânticos (opcional):</strong> para enviar cânticos a outras pessoas dentro da app pode
           criar uma conta com nome, email e palavra-passe (guardada de forma cifrada). Cada conta tem um código pessoal e
           pode ser encontrada por outras pessoas pelo nome (e pela paróquia, se a indicar); quem desligar «Aparecer nas
@@ -47,8 +51,8 @@ export default function Privacidade() {
           incluídas. Nos avisos, os administradores veem quem já os viu. Cada membro pode sair do grupo, e os
           administradores podem remover membros e publicações. Qualquer membro pode denunciar uma publicação, que a
           nossa equipa analisa. Ao sair do grupo ou eliminar a conta, apagamos as suas publicações nesse grupo.</p>
-        <p><strong>Fotografias:</strong> se optar por carregar uma foto de perfil, ou se for dono de uma loja parceira e
-          carregar fotos de produtos, essas imagens ficam guardadas nos nossos servidores.</p>
+        <p><strong>Fotografias de produtos:</strong> se for dono de uma loja parceira e carregar fotos de produtos,
+          essas imagens ficam guardadas nos nossos servidores.</p>
         <p><strong>Marketplace:</strong> se comprar através da Ndatava, guardamos os dados da encomenda (produtos, valores,
           contacto) para que a loja parceira a possa preparar e entregar. Se for dono de uma loja, guardamos os dados da
           loja e dos produtos que publica.</p>
