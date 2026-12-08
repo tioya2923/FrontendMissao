@@ -114,6 +114,11 @@
   background: none;
   border: none;
 }
+/* pre-line: o Safari não justifica texto com os espaços preservados */
+.letra.justificado {
+  white-space: pre-line;
+  text-align: justify;
+}
 .autor {
   margin: 1.2rem 0 0;
   text-align: right;

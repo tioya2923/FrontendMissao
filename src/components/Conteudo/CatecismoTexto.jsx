@@ -24,7 +24,8 @@ export default function CatecismoTexto() {
   return (
     <div className="catecismo-topicos-container">
       <h2>{item.titulo}</h2>
-      <pre className="letra">{item.texto}</pre>
+      {/* prosa justificada; textos com linhas indentadas ficam como foram escritos */}
+      <pre className={/(^|\n)[ \t]{2,}\S/.test(item.texto) ? "letra" : "letra justificado"}>{item.texto}</pre>
     </div>
   );
 }
